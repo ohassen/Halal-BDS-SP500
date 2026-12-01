@@ -110,6 +110,11 @@
     "date": "2026-08-04"
   },
   {
+    "symbol": "BRK-B",
+    "company": "Berkshire Hathaway",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "BSX",
     "company": "Boston Scientific",
     "date": "2026-07-22"
@@ -180,6 +185,11 @@
     "date": "2026-07-08"
   },
   {
+    "symbol": "DASH",
+    "company": "DoorDash",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "DELL",
     "company": "Dell Technologies",
     "date": "2026-07-08"
@@ -205,6 +215,11 @@
     "date": "2026-07-08"
   },
   {
+    "symbol": "EMR",
+    "company": "Emerson Electric",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "ENTG",
     "company": "ENTG",
     "date": "2026-08-01"
@@ -220,9 +235,19 @@
     "date": "2026-07-22"
   },
   {
+    "symbol": "EXPE",
+    "company": "Expedia Group",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "FFIV",
     "company": "F5, Inc.",
     "date": "2026-08-01"
+  },
+  {
+    "symbol": "FLEX",
+    "company": "Flex Ltd.",
+    "date": "2026-12-01"
   },
   {
     "symbol": "FTNT",
@@ -295,6 +320,11 @@
     "date": "2026-07-08"
   },
   {
+    "symbol": "ILMN",
+    "company": "Illumina, Inc.",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "INTC",
     "company": "Intel",
     "date": "2026-07-08"
@@ -305,9 +335,19 @@
     "date": "2026-07-22"
   },
   {
+    "symbol": "IR",
+    "company": "Ingersoll Rand",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "ISRG",
     "company": "Intuitive Surgical",
     "date": "2026-08-01"
+  },
+  {
+    "symbol": "IT",
+    "company": "Gartner",
+    "date": "2026-12-01"
   },
   {
     "symbol": "IVZ",
@@ -315,14 +355,29 @@
     "date": "2026-08-05"
   },
   {
+    "symbol": "JCI",
+    "company": "Johnson Controls",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "JNJ",
     "company": "Johnson & Johnson",
     "date": "2026-07-22"
   },
   {
+    "symbol": "KEYS",
+    "company": "Keysight Technologies",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "KLAC",
     "company": "KLA Corporation",
     "date": "2026-07-22"
+  },
+  {
+    "symbol": "KMB",
+    "company": "Kimberly-Clark",
+    "date": "2026-12-01"
   },
   {
     "symbol": "KO",
@@ -345,6 +400,11 @@
     "date": "2026-08-01"
   },
   {
+    "symbol": "LULU",
+    "company": "Lululemon Athletica",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "MA",
     "company": "Mastercard",
     "date": "2026-07-22"
@@ -353,6 +413,11 @@
     "symbol": "MCD",
     "company": "McDonald's",
     "date": "2026-07-08"
+  },
+  {
+    "symbol": "MCHP",
+    "company": "Microchip Technology",
+    "date": "2026-12-01"
   },
   {
     "symbol": "MDB",
@@ -388,6 +453,11 @@
     "symbol": "MRK",
     "company": "Merck & Co.",
     "date": "2026-07-22"
+  },
+  {
+    "symbol": "MRVL",
+    "company": "Marvell Technology",
+    "date": "2026-12-01"
   },
   {
     "symbol": "MSFT",
@@ -435,6 +505,11 @@
     "date": "2026-08-01"
   },
   {
+    "symbol": "ON",
+    "company": "ON Semiconductor",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "ORCL",
     "company": "Oracle Corporation",
     "date": "2026-07-08"
@@ -445,9 +520,24 @@
     "date": "2026-07-08"
   },
   {
+    "symbol": "PAYX",
+    "company": "Paychex",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "PEP",
     "company": "PepsiCo",
     "date": "2026-07-08"
+  },
+  {
+    "symbol": "PG",
+    "company": "Procter & Gamble",
+    "date": "2026-12-01"
+  },
+  {
+    "symbol": "PH",
+    "company": "Parker Hannifin",
+    "date": "2026-12-01"
   },
   {
     "symbol": "PLTR",
@@ -468,6 +558,11 @@
     "symbol": "QCOM",
     "company": "Qualcomm",
     "date": "2026-07-22"
+  },
+  {
+    "symbol": "ROK",
+    "company": "Rockwell Automation",
+    "date": "2026-12-01"
   },
   {
     "symbol": "RTX",
@@ -500,6 +595,11 @@
     "date": "2026-07-22"
   },
   {
+    "symbol": "SPGI",
+    "company": "S&P Global",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "STX",
     "company": "Seagate Technology",
     "date": "2026-07-22"
@@ -508,6 +608,11 @@
     "symbol": "SYK",
     "company": "Stryker Corporation",
     "date": "2026-07-22"
+  },
+  {
+    "symbol": "TER",
+    "company": "Teradyne",
+    "date": "2026-12-01"
   },
   {
     "symbol": "TGT",
@@ -560,6 +665,21 @@
     "date": "2026-08-01"
   },
   {
+    "symbol": "VLO",
+    "company": "Valero Energy",
+    "date": "2026-12-01"
+  },
+  {
+    "symbol": "VLTO",
+    "company": "Veralto",
+    "date": "2026-12-01"
+  },
+  {
+    "symbol": "WDAY",
+    "company": "Workday, Inc.",
+    "date": "2026-12-01"
+  },
+  {
     "symbol": "WDC",
     "company": "Western Digital",
     "date": "2026-07-22"
@@ -573,6 +693,16 @@
     "symbol": "WMT",
     "company": "Walmart",
     "date": "2026-07-08"
+  },
+  {
+    "symbol": "WST",
+    "company": "West Pharmaceutical Services",
+    "date": "2026-12-01"
+  },
+  {
+    "symbol": "XOM",
+    "company": "ExxonMobil",
+    "date": "2026-12-01"
   },
   {
     "symbol": "YUM",
