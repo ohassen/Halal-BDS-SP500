@@ -2,7 +2,7 @@
 
 **All 503 symbols screened.** Monthly sweep complete — next sweep begins 2027-01-01.
 
-_Last updated: 2026-12-01 (+503 today)_
+_Last updated: 2026-12-02 (+0 today)_
 
 | Symbol | Grade | Checked |
 |--------|-------|--------|
