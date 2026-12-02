@@ -6,7 +6,7 @@ Steps:
   2. Fetch Russell 1000 symbols → build replacement pool (R1000 - SP500)
   3. Fetch market caps via yfinance
   4. Sharia compliance check via HalalScreener API (monthly calendar sweep, ≤99/day)
-  5. BDS compliance check via Claude Opus + web search (Message Batches API, ~quarterly),
+  5. BDS compliance check via OpenRouter model + web search (~quarterly),
      scoped to the ~500 index names (S&P 500 + on-demand backfill); confirmed targets are
      blacklisted permanently and never re-screened
   6. Apply state machine → ACTIVE / WARNED / REMOVED
@@ -23,9 +23,9 @@ import os
 import re
 import sqlite3
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 
-import anthropic
 import pandas as pd
 import requests
 import yfinance as yf
@@ -47,7 +47,7 @@ SNAPSHOT_DIR = "index/snapshots"          # one dated weights snapshot per month
 
 HALALSCREENER_BASE = "https://halalscreener.app/api/v1/screen"
 HALALSCREENER_KEY = os.environ["HALALSCREENER_API_KEY"]
-ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY")
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY")
 ALPACA_KEY = os.environ["ALPACA_INDEX_API_KEY"]
 ALPACA_SECRET = os.environ["ALPACA_INDEX_API_SECRET"]
 ALPACA_PAPER = os.environ.get("ALPACA_PAPER", "true").lower() == "true"
@@ -75,15 +75,18 @@ SHARIA_MAX_RETRIES = 3
 # monthly sweep genuinely re-checks the symbol. Remove the entry once satisfied it's stale.
 SHARIA_OVERRIDES_FILE = "index/sharia_overrides.json"
 
-# BDS screening: web-search-grounded classification via the Message Batches API,
+# BDS screening: web-search-grounded classification via OpenRouter (one call per symbol),
 # refreshed once per calendar quarter (aligned to S&P reconstitution: Mar/Jun/Sep/Dec).
 # The scan runs daily, so a committed marker file (BDS_STATE_FILE) records the last
 # refresh; the screen only re-runs in a quarter-end month it hasn't already covered.
 # Off-cycle runs only screen brand-new symbols and carry the rest forward.
-BDS_MODEL = os.environ.get("BDS_MODEL", "claude-opus-4-8")
+# OpenRouter model id. Same cheap model the Halal Dip Trader uses for its web-search reviews.
+BDS_MODEL = os.environ.get("BDS_MODEL") or "deepseek/deepseek-v4-pro-0813"
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+BDS_WORKERS = 6            # parallel OpenRouter calls (there is no batch API)
+BDS_CALL_ATTEMPTS = 3      # per-symbol tries before the symbol is left unresolved
+BDS_MAX_FAIL_FRACTION = 0.20  # more unresolved than this => abort the refresh, carry forward
 BDS_REFRESH_MONTHS = {3, 6, 9, 12}
-BDS_BATCH_POLL_S = 30
-BDS_BATCH_MAX_WAIT = 3 * 60 * 60  # seconds to wait for the batch before carrying forward
 BDS_STATE_FILE = "index/bds_state.json"
 # Bump whenever BDS_SYSTEM's definition of "targeted" changes materially. When the version
 # stored in BDS_STATE_FILE trails this, cached YES/UNKNOWN verdicts are invalidated (the
@@ -238,92 +241,110 @@ _VERDICT_RE = re.compile(r"VERDICT:\s*(TARGETED|NOT_TARGETED|UNKNOWN)", re.IGNOR
 _VERDICT_TO_BDS = {"TARGETED": "NO", "NOT_TARGETED": "YES", "UNKNOWN": "UNKNOWN"}
 
 
-def _parse_bds_verdict(message) -> str:
-    """Map a model response (which includes web-search blocks) to a stored BDS code."""
-    text = " ".join(
-        b.text for b in message.content if getattr(b, "type", None) == "text"
-    )
-    matches = _VERDICT_RE.findall(text)
+def _parse_bds_verdict(text: str) -> str:
+    """Map model response text to a stored BDS code. Raises ValueError if no verdict line."""
+    matches = _VERDICT_RE.findall(text or "")
     if not matches:
-        return "UNKNOWN"
-    return _VERDICT_TO_BDS.get(matches[-1].upper(), "UNKNOWN")
+        raise ValueError("no VERDICT line in response")
+    return _VERDICT_TO_BDS[matches[-1].upper()]
+
+
+def _bds_user_prompt(sym: str, name: str) -> str:
+    return (
+        f"Company: {name} (ticker {sym}). Is this company a BDS concern — "
+        "an explicit target of a boycott/divestment campaign, materially "
+        "complicit in the Israeli military/occupation/settlements, a named "
+        "major shareholder of an Israeli defense contractor or weapons "
+        "manufacturer (not merely incidental passive index exposure), OR "
+        "operating an R&D/engineering/development center in Israel (a "
+        "sales-only office does not count)? Search the web, then give your verdict."
+    )
+
+
+def _call_openrouter_bds(sym: str, name: str) -> tuple[str, int, int, int]:
+    """One OpenRouter call with web search. Returns (code, prompt_tokens, completion_tokens,
+    searches); raises on any failure (HTTP error, truncation, empty text, no verdict)."""
+    resp = requests.post(
+        OPENROUTER_URL,
+        headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json"},
+        json={
+            "model": BDS_MODEL,
+            "max_tokens": 8000,  # reasoning tokens count against this
+            "messages": [
+                {"role": "system", "content": BDS_SYSTEM},
+                {"role": "user", "content": _bds_user_prompt(sym, name)},
+            ],
+            "tools": [{"type": "openrouter:web_search", "parameters": {"max_results": 5, "max_uses": 5}}],
+            "max_tool_calls": 6,
+        },
+        timeout=300,
+    )
+    if resp.status_code != 200:
+        raise RuntimeError(f"API error {resp.status_code}: {resp.text[:200]}")
+    data = resp.json()
+    choice = data["choices"][0]
+    if choice.get("finish_reason") == "length":
+        raise RuntimeError("response truncated (finish_reason=length)")
+    code = _parse_bds_verdict(choice["message"].get("content") or "")
+    usage = data.get("usage") or {}
+    searches = (usage.get("server_tool_use") or {}).get("web_search_requests", 0)
+    return code, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0), searches
+
+
+def _bds_one(item: tuple[str, str]):
+    sym, name = item
+    last = None
+    for attempt in range(BDS_CALL_ATTEMPTS):
+        if attempt:
+            time.sleep(5 * attempt)
+        try:
+            return sym, _call_openrouter_bds(sym, name), None
+        except Exception as e:  # noqa: BLE001 — any failure => retry, then leave unresolved
+            last = f"{type(e).__name__}: {e}"
+    return sym, None, last
 
 
 def check_bds_web_batch(targets: dict[str, str]) -> tuple[dict[str, str], bool]:
-    """Classify BDS status for each {symbol: company} via Opus + web search.
+    """Classify BDS status for each {symbol: company} via OpenRouter + web search.
 
-    Submits one grounded request per symbol through the Message Batches API (50%
-    cheaper, asynchronous) and returns ({symbol: "YES"|"NO"|"UNKNOWN"}, completed).
-    `completed` is False if the batch is cancelled after BDS_BATCH_MAX_WAIT, so the
-    caller can carry forward cached values and retry next run rather than recording
-    a quarterly refresh that never finished.
+    One grounded request per symbol, run in a small thread pool. Returns
+    ({symbol: "YES"|"NO"|"UNKNOWN"}, completed). A symbol whose calls all fail is left OUT
+    of the results (so its cached verdict carries forward, and off-cycle runs re-screen it
+    if it has none). If more than BDS_MAX_FAIL_FRACTION of symbols fail — an outage, bad
+    key, or no credit — nothing is returned and completed=False, so the caller carries
+    cached verdicts forward and writes no refresh marker; the screen retries on a later run.
     """
     if not targets:
         return {}, True
 
-    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
-    requests_payload = [
-        {
-            "custom_id": f"bds-{sym}",
-            "params": {
-                "model": BDS_MODEL,
-                "max_tokens": 4096,
-                "system": BDS_SYSTEM,
-                "messages": [{
-                    "role": "user",
-                    "content": (
-                        f"Company: {name} (ticker {sym}). Is this company a BDS concern — "
-                        "an explicit target of a boycott/divestment campaign, materially "
-                        "complicit in the Israeli military/occupation/settlements, a named "
-                        "major shareholder of an Israeli defense contractor or weapons "
-                        "manufacturer (not merely incidental passive index exposure), OR "
-                        "operating an R&D/engineering/development center in Israel (a "
-                        "sales-only office does not count)? Search the web, then give your verdict."
-                    ),
-                }],
-                "tools": [{"type": "web_search_20260209", "name": "web_search", "max_uses": 5}],
-                "output_config": {"effort": "medium"},
-            },
-        }
-        for sym, name in targets.items()
-    ]
+    items = list(targets.items())
+    results: dict[str, str] = {}
+    failures: dict[str, str] = {}
+    tok_in = tok_out = searches = 0
+    with ThreadPoolExecutor(max_workers=BDS_WORKERS) as pool:
+        for sym, ok, err in pool.map(_bds_one, items):
+            if ok is None:
+                failures[sym] = err
+                continue
+            code, t_in, t_out, n_search = ok
+            results[sym] = code
+            tok_in += t_in
+            tok_out += t_out
+            searches += n_search
 
-    try:
-        batch = client.messages.batches.create(requests=requests_payload)
-        print(f"  BDS batch {batch.id} created ({len(requests_payload)} requests); polling…")
-
-        deadline = time.time() + BDS_BATCH_MAX_WAIT
-        while client.messages.batches.retrieve(batch.id).processing_status != "ended":
-            if time.time() > deadline:
-                print(f"  WARNING: BDS batch {batch.id} exceeded {BDS_BATCH_MAX_WAIT}s — "
-                      "cancelling and carrying forward cached status.")
-                try:
-                    client.messages.batches.cancel(batch.id)
-                except Exception as e:
-                    print(f"  (batch cancel failed: {e})")
-                return {}, False
-            time.sleep(BDS_BATCH_POLL_S)
-
-        results: dict[str, str] = {}
-        for r in client.messages.batches.results(batch.id):
-            sym = r.custom_id[len("bds-"):]
-            if r.result.type == "succeeded":
-                results[sym] = _parse_bds_verdict(r.result.message)
-            else:
-                print(f"  BDS request for {sym} did not succeed ({r.result.type}); UNKNOWN")
-                results[sym] = "UNKNOWN"
-    except anthropic.APIError as e:
-        # A quota block, rate limit, or other API error must not crash the whole scan —
-        # the daily rebuild and force-sells still need to run. Carry forward cached BDS
-        # status (completed=False) so no refresh/definition marker is written and the
-        # screen retries on a later run once the API is reachable again.
-        print(f"  WARNING: BDS batch failed ({type(e).__name__}: {e}); "
-              "carrying forward cached status and skipping this screen.")
+    print(f"  BDS usage ({BDS_MODEL}): {tok_in:,} tokens in, {tok_out:,} out, {searches} web searches")
+    if failures:
+        sample = "; ".join(f"{s}: {e}" for s, e in list(failures.items())[:3])
+        print(f"  WARNING: {len(failures)}/{len(items)} BDS call(s) failed after "
+              f"{BDS_CALL_ATTEMPTS} attempts (e.g. {sample})")
+    if len(failures) > BDS_MAX_FAIL_FRACTION * len(items):
+        print("  WARNING: too many BDS failures — carrying forward cached status and "
+              "skipping this screen (it will retry on a later run).")
         return {}, False
 
     targeted = sum(1 for v in results.values() if v == "NO")
     unknown = sum(1 for v in results.values() if v == "UNKNOWN")
-    print(f"  BDS batch complete: {len(results)} resolved — {targeted} targeted, {unknown} unknown")
+    print(f"  BDS screen complete: {len(results)} resolved — {targeted} targeted, {unknown} unknown")
     return results, True
 
 
@@ -749,8 +770,8 @@ def run() -> None:
     )
     completed = True  # every batch we ran this quarter finished (gates the refresh marker)
 
-    if not ANTHROPIC_API_KEY:
-        print("  WARNING: ANTHROPIC_API_KEY not set — skipping web BDS check, "
+    if not OPENROUTER_API_KEY:
+        print("  WARNING: OPENROUTER_API_KEY not set — skipping web BDS check, "
               "carrying forward cached status (blacklist still enforced).")
     elif due:
         # Phase A — re-screen the S&P 500 names that can be index members: not blacklisted
@@ -761,7 +782,7 @@ def run() -> None:
             if s not in blacklist and _grade(s) != "F"
         }
         print(f"  Quarterly BDS refresh due (last refresh: {last_refresh}) — Phase A: "
-              f"web-checking {len(sp_targets)} S&P name(s) via {BDS_MODEL} batch")
+              f"web-checking {len(sp_targets)} S&P name(s) via {BDS_MODEL}")
         fresh, ok = check_bds_web_batch(sp_targets)
         bds_results.update(fresh)
         completed &= ok

@@ -1,0 +1,23 @@
+name: BDS Replay (temporary)
+on:
+  push:
+    branches: [bds-openrouter]
+    paths: [bds_replay.yml, .github/workflows/bds_replay.yml, bds_replay.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Replay sample (read-only)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HALALSCREENER_API_KEY: unused
+          ALPACA_INDEX_API_KEY: unused
+          ALPACA_INDEX_API_SECRET: unused
+        run: python bds_replay.py
