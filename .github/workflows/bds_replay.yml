@@ -9,6 +9,10 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [anthropic/claude-haiku-5.5, anthropic/claude-sonnet-5.5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,6 +20,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Replay sample (read-only)
         env:
+          BDS_MODEL: ${{ matrix.model }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           HALALSCREENER_API_KEY: unused
           ALPACA_INDEX_API_KEY: unused
