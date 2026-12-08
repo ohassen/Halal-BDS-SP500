@@ -2,7 +2,7 @@
 
 **All 503 symbols screened.** Monthly sweep complete — next sweep begins 2027-01-01.
 
-_Last updated: 2026-12-06 (+0 today)_
+_Last updated: 2026-12-08 (+2 today)_
 
 | Symbol | Grade | Checked |
 |--------|-------|--------|
@@ -800,7 +800,7 @@ _Last updated: 2026-12-06 (+0 today)_
 | RIVN | ❌ F | 2026-08-12 |
 | RJF | ❌ F | 2026-12-01 |
 | RKLB | ❌ F | 2026-08-12 |
-| RKT | ❌ F | 2026-08-12 |
+| RKT | ❌ F | 2026-12-08 |
 | RL | ❓ C+ | 2026-12-01 |
 | RLI | ❌ F | 2026-08-12 |
 | RMD | ⚠️ B+ | 2026-12-01 |
@@ -853,7 +853,7 @@ _Last updated: 2026-12-06 (+0 today)_
 | SMCI | ❌ F | 2026-12-01 |
 | SMG | ❌ F | 2026-08-12 |
 | SMMT | ❌ F | 2026-08-12 |
-| SN | ✅ A+ | 2026-08-12 |
+| SN | ✅ A+ | 2026-12-08 |
 | SNA | ❌ F | 2026-12-01 |
 | SNDK | ✅ A- | 2026-12-01 |
 | SNDR | ✅ A+ | 2026-08-12 |
