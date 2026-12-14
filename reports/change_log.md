@@ -2,11 +2,11 @@
 
 > **Disclaimer:** This index is published for informational purposes only and does not constitute financial advice. Past performance does not guarantee future results.
 
-_Last updated: 2026-12-13 | Active: 298 | Warned: 84_
+_Last updated: 2026-12-14 | Active: 298 | Warned: 84_
 
 ---
 
-## 2026-12-13 (Constituent Scan)
+## 2026-12-14 (Constituent Scan)
 
 _No changes this month._
 
