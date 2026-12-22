@@ -5,5 +5,12 @@
     "bds_status": "YES",
     "date": "2026-12-22",
     "reason": "Owner review: no Israeli R&D center found; Tel Aviv sales office, franchised stores and a Delta Galil licensing deal judged not enough to count as targeted. Was blacklisted 2026-07-09."
+  },
+  {
+    "symbol": "WDC",
+    "company": "Western Digital Corporation",
+    "bds_status": "YES",
+    "date": "2026-12-22",
+    "reason": "Owner review: Western Digital's Israel R&D center (Kfar Saba) went to SanDisk (SNDK) in the spin-off; no Western Digital R&D center in Israel found. SanDisk stays blacklisted. Was blacklisted 2026-07-22."
   }
 ]
