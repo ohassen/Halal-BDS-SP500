@@ -115,6 +115,11 @@
     "date": "2026-08-04"
   },
   {
+    "symbol": "BR",
+    "company": "Broadridge Financial Solutions",
+    "date": "2026-12-22"
+  },
+  {
     "symbol": "BRK-B",
     "company": "Berkshire Hathaway",
     "date": "2026-12-01"
@@ -698,6 +703,11 @@
     "symbol": "XOM",
     "company": "ExxonMobil",
     "date": "2026-12-01"
+  },
+  {
+    "symbol": "XYL",
+    "company": "Xylem",
+    "date": "2026-12-22"
   },
   {
     "symbol": "YUM",
