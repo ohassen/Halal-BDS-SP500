@@ -1,10 +1,10 @@
-name: Jev BDS test (one-off)
+name: Jev v2 BDS test (one-off)
 
-# Runs only on pushes to the jev-bds-test branch. It reads the committed BDS verdicts,
+# Runs only on pushes to the jev-v2-bds-test branch. It reads the committed BDS verdicts,
 # writes nothing to the repo and never touches the live scan, index or trading.
 on:
   push:
-    branches: [jev-bds-test]
+    branches: [jev-v2-bds-test]
 
 permissions:
   contents: read
@@ -19,14 +19,14 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests
-      - name: Run test (stops at $3 of OpenRouter spend)
+      - name: Run test (stops at $2.50 of OpenRouter spend)
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          BUDGET_USD: '3.00'
-        run: python experiments/jev_bds_test.py
+          BUDGET_USD: '2.50'
+        run: python experiments/jev_v2_bds_test.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: jev-bds-test-results
+          name: jev-v2-bds-test-results
           path: experiments/out/
           if-no-files-found: ignore
