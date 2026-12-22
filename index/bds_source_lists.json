@@ -1,0 +1,295 @@
+{
+  "_about": "Free published lists used as a first BDS filter before any AI call. A company that matches is treated as TARGETED (permanent blacklist). A company that matches nothing is NOT cleared: it still goes to the AI screen. Refresh these lists by hand when the sources update; 'retrieved' says when each was copied.",
+  "sources": {
+    "un_ohchr_settlements_db_2025": {
+      "title": "UN OHCHR database of business enterprises involved in Israeli settlements (Sept 26, 2025 update, A/HRC/60 report annex)",
+      "url": "https://documents.un.org/doc/undoc/gen/g25/149/56/pdf/g2514956.pdf",
+      "retrieved": "2026-12-22",
+      "names": [
+        "A. Barkan and Partners Ltd.",
+        "Ackerstein Industries Ltd.",
+        "ACS Actividades de Construcción y Servicios S.A.",
+        "Ahava – Dead Sea Laboratories Ltd.",
+        "Airbnb Inc.",
+        "Alon Blue Square Israel Ltd.",
+        "Altice International Ltd.",
+        "Amir Marketing and Investments in Agriculture Ltd.",
+        "Amos Hadar Properties and Investments Ltd.",
+        "Amot Investments Ltd.",
+        "Anglo Saxon Real Estate Agency (Israel 1992) Ltd.",
+        "Archivists Ltd.",
+        "Ashtrom Group Ltd.",
+        "Ashtrom Industries Ltd.",
+        "Ashtrom Residential Development Ltd.",
+        "B. Gaon Holdings Ltd.",
+        "Bank Hapoalim Ltd.",
+        "Bank Leumi Le-Israel Ltd.",
+        "Bank of Jerusalem Ltd.",
+        "Barad Earthworks, Development and Roadworks Ltd.",
+        "Bar-Amana Buildings Construction and Development Company Ltd.",
+        "Baran Group Ltd.",
+        "Bardarian Brothers Ltd.",
+        "Beit Haarchiv Ltd.",
+        "Bezeq, the Israeli Telecommunications Corp. Ltd.",
+        "Boneich Construction Development & Investments Ltd.",
+        "Booking Holdings Inc.",
+        "Booking.com B.V.",
+        "Brothers Hasid Construction Contracting Company Ltd.",
+        "C. Mer Industries Ltd.",
+        "Café Café Israel Ltd.",
+        "Caliber 3 Ltd.",
+        "Cellcom Israel Ltd.",
+        "Cherriessa Ltd.",
+        "Cim Lustigman Development and Construction Ltd.",
+        "CityBook Services Ltd.",
+        "Comasco Ltd.",
+        "Construcciones y Auxiliar de Ferrocarriles S.A. (CAF)",
+        "D.N. Kol-Gader Ltd.",
+        "Dalia Elispur Construction Contracting Company 1972 Ltd.",
+        "Dan Public Transportation Company Ltd.",
+        "Danya Cebus Ltd.",
+        "Davidov Garages Ltd.",
+        "Db Billiards Ltd.",
+        "Delek Group Ltd.",
+        "Delta Galil Industries Ltd.",
+        "Delta Israel Brands Ltd.",
+        "Dor Alon Energy in Israel 1988 Ltd.",
+        "EPR Systems Ltd.",
+        "E.T. Legal Services Ltd.",
+        "Egged Transportation Ltd.",
+        "Egis",
+        "Egis Rail",
+        "Einav Hahetz 1965 Ltd.",
+        "Elco Ltd.",
+        "Electra Afikim Ltd.",
+        "Electra Group Ltd.",
+        "Elyakim Ben-Ari Ltd.",
+        "Euro-Israel (Y.S.) Ltd.",
+        "Expedia Group Inc.",
+        "Export Investment Company Ltd.",
+        "Extal Ltd.",
+        "Extra Retail Group Ltd.",
+        "Field Produce Ltd.",
+        "Field Produce Marketing Ltd.",
+        "First International Bank of Israel Ltd.",
+        "Fosun International Ltd.",
+        "Gadish Engineering Company Ltd. (Gadish Group)",
+        "Galnor Construction and Development Ltd.",
+        "Galshan Shvakim Ltd.",
+        "Geo-Da – Lands & Property Management & Information Ltd.",
+        "Greenkote P.L.C.",
+        "Greenmix, of Benny and Tzvika Group Ltd.",
+        "Haim Zaken Construction & Investments Ltd.",
+        "Hamat Group Ltd.",
+        "Hanson Israel Ltd.",
+        "Harsa Studio – Sanitaryware Manufacturers Ltd.",
+        "Heidelberg Materials AG",
+        "Hot Mobile Ltd.",
+        "Hot Telecommunication Systems Ltd.",
+        "Impact Property Development Ltd.",
+        "Ingeniería y Economía del Transporte S.M.E. M.P, S.A. (Ineco)",
+        "Israel Discount Bank Ltd.",
+        "Israel Railways Corporation Ltd.",
+        "Italek Ltd.",
+        "J.C. Bamford Excavators Ltd.",
+        "Kass – C Ltd.",
+        "Kavim Public Transportation Ltd.",
+        "Kfar Giladi Quarries Agricultural Cooperative Association Ltd.",
+        "Kiriat Sefer (Diur Modyin) Ltd.",
+        "Kotler Adika Building Company Ltd.",
+        "Lapidoth Capital Ltd.",
+        "Magen – Construction Engineering Works Ltd.",
+        "Margolin Bros. Engineering & Consulting Ltd.",
+        "Marom Tuval – Consulting, Management & Investments Ltd.",
+        "Matrix IT Ltd.",
+        "Mayer's Cars and Trucks Co. Ltd.",
+        "Medan – Roads and Quarries (1964) Ltd.",
+        "Mega Or Holdings Ltd.",
+        "Mekorot Water Company Ltd.",
+        "Mercantile Discount Bank Ltd.",
+        "Merkavim Transportation Technologies Ltd.",
+        "Mery Building Works Contracting Company Ltd.",
+        "Metrontario Investments Ltd.",
+        "Minrav Group Ltd.",
+        "Mishab Housing Construction & Development Company Ltd.",
+        "Mishkan Eliyahu – Construction and Investment Company Ltd.",
+        "Mivne Real Estate KD Ltd.",
+        "Mizrachi & Sons Investments Group Ltd.",
+        "Mizrahi Tefahot Bank Ltd.",
+        "Modi'in Ezrachi Group Ltd.",
+        "Mordechai Aviv 1973 Ltd.",
+        "Motorola Solutions Israel Ltd.",
+        "Motorola Solutions, Inc.",
+        "N.O.H. Management and Consulting Ltd.",
+        "Natoon – Nof Yam Security Ltd.",
+        "New Way Traffic Ltd.",
+        "Ofertex Industries 1997 Ltd.",
+        "Olenik Transportation Earth Work and Road Constructions Ltd.",
+        "Oron Group Investments & Holdings Ltd.",
+        "Partner Communications Company Ltd.",
+        "Paz Retail and Energy Ltd.",
+        "Pelephone Communications Ltd.",
+        "Powergen Solar A Ltd.",
+        "Proffimat S.R Ltd.",
+        "Rami Levi Chain Stores Hashikma Marketing 2006 Ltd.",
+        "Rami Levy Hashikma Marketing Communication Ltd.",
+        "Re/Max Holdings, Inc.",
+        "Rotshtein Real Estate Ltd.",
+        "S.A.G. (Velvel) Building & Development Ltd.",
+        "Salomon A. Angel Ltd.",
+        "Sarfati Shimon Ltd.",
+        "Shahar Co. – Civil Engineering, Construction and Infrastructure Company Ltd.",
+        "Shalgal Food Ltd.",
+        "Shapir Engineering and Industry Ltd.",
+        "Shikun & Binui Ltd.",
+        "Shikun & Binui – Solel Boneh – Infrastructure Ltd.",
+        "Shlomo Cohen Construction Company Ltd.",
+        "Shoham Engineering and Development Ltd.",
+        "Shufersal Ltd.",
+        "Sociedad Española de Montajes Industriales S.A. (SEMI)",
+        "Sonol Israel Ltd.",
+        "Steconfer S.A.",
+        "Superbus Transportation and Tourism Ltd.",
+        "Supergum Industries 1969 Ltd.",
+        "The American Israeli Gas Corporation Ltd. (Amisragas)",
+        "TripAdvisor, Inc.",
+        "Twitoplast Ltd.",
+        "Unikowsky Maoz Ltd.",
+        "Villar International Ltd.",
+        "Y.A.Z (Yaaz) – Construction and Development Company Ltd.",
+        "Y.D. Barazani Ltd.",
+        "Yacobi Brothers Group (YSB) Ltd.",
+        "Yes TV and Communications Services Ltd.",
+        "Z.F. Building Company Ltd.",
+        "Zakai Agricultural Know-how and Inputs Ltd.",
+        "Z.M.H. Hammerman Ltd.",
+        "Zriha Hlavin Industries Ltd."
+      ]
+    },
+    "bds_movement_priority_targets": {
+      "title": "BDS movement guide: consumer boycott, pressure and organic boycott targets",
+      "url": "https://bdsmovement.net/Guide-To-BDS-Boycott-And-Pressure-Corporate-Priority-Targeting",
+      "retrieved": "2026-12-22",
+      "names": [
+        "Chevron",
+        "Intel",
+        "Dell",
+        "Siemens",
+        "Hewlett Packard (HP)",
+        "Microsoft",
+        "Carrefour",
+        "AXA",
+        "Reebok",
+        "Disney+",
+        "Teva Pharmaceutical Industries",
+        "SodaStream",
+        "RE/MAX",
+        "Google",
+        "Amazon",
+        "Booking",
+        "Airbnb",
+        "Expedia",
+        "McDonald's",
+        "Coca Cola",
+        "Burger King",
+        "Papa John's",
+        "Pizza Hut",
+        "Domino's Pizza",
+        "WIX"
+      ]
+    }
+  },
+  "not_yet_loaded": {
+    "afsc_investigate": "https://investigate.afsc.org",
+    "who_profits": "https://www.whoprofits.org"
+  },
+  "aliases": {
+    "_about": "List name (as written in a source) -> US tickers it covers. Used before fuzzy name matching, because list names often differ from index names (Google vs Alphabet) and the Russell backfill pool has no company names in the scan.",
+    "Airbnb Inc.": [
+      "ABNB"
+    ],
+    "Airbnb": [
+      "ABNB"
+    ],
+    "Booking Holdings Inc.": [
+      "BKNG"
+    ],
+    "Booking.com B.V.": [
+      "BKNG"
+    ],
+    "Booking": [
+      "BKNG"
+    ],
+    "Expedia Group Inc.": [
+      "EXPE"
+    ],
+    "Expedia": [
+      "EXPE"
+    ],
+    "Motorola Solutions, Inc.": [
+      "MSI"
+    ],
+    "Motorola Solutions Israel Ltd.": [
+      "MSI"
+    ],
+    "Re/Max Holdings, Inc.": [
+      "RMAX"
+    ],
+    "RE/MAX": [
+      "RMAX"
+    ],
+    "TripAdvisor, Inc.": [
+      "TRIP"
+    ],
+    "Chevron": [
+      "CVX"
+    ],
+    "Intel": [
+      "INTC"
+    ],
+    "Dell": [
+      "DELL"
+    ],
+    "Hewlett Packard (HP)": [
+      "HPQ",
+      "HPE"
+    ],
+    "Microsoft": [
+      "MSFT"
+    ],
+    "Disney+": [
+      "DIS"
+    ],
+    "Teva Pharmaceutical Industries": [
+      "TEVA"
+    ],
+    "Google": [
+      "GOOGL",
+      "GOOG"
+    ],
+    "Amazon": [
+      "AMZN"
+    ],
+    "McDonald's": [
+      "MCD"
+    ],
+    "Coca Cola": [
+      "KO"
+    ],
+    "Burger King": [
+      "QSR"
+    ],
+    "Papa John's": [
+      "PZZA"
+    ],
+    "Pizza Hut": [
+      "YUM"
+    ],
+    "Domino's Pizza": [
+      "DPZ"
+    ],
+    "WIX": [
+      "WIX"
+    ]
+  }
+}
