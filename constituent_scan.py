@@ -77,6 +77,10 @@ SHARIA_MAX_RETRIES = 3      # retries a symbol against transient Zoya/network fa
 # never advances last_checked and is automatically superseded the next time the monthly
 # sweep genuinely re-checks the symbol. Remove the entry once satisfied it's stale.
 SHARIA_OVERRIDES_FILE = "index/sharia_overrides.json"
+# Manual BDS decisions that override the screen and the permanent blacklist, e.g. a
+# company the owner reviewed and judged NOT targeted. Overridden names are never
+# re-screened and are removed from the blacklist (file and DB mirror).
+BDS_OVERRIDES_FILE = "index/bds_overrides.json"
 
 # BDS screening: web-search-grounded classification via the Message Batches API,
 # refreshed once per calendar quarter (aligned to S&P reconstitution: Mar/Jun/Sep/Dec).
@@ -491,6 +495,22 @@ def load_sharia_overrides() -> dict[str, str]:
     }
 
 
+def load_bds_overrides() -> dict[str, str]:
+    """Return {symbol: "YES" | "NO"} from the committed manual BDS override file."""
+    if not os.path.exists(BDS_OVERRIDES_FILE):
+        return {}
+    try:
+        with open(BDS_OVERRIDES_FILE) as f:
+            entries = json.load(f)
+    except (json.JSONDecodeError, ValueError):
+        return {}
+    return {
+        e["symbol"]: e["bds_status"]
+        for e in entries
+        if isinstance(e, dict) and e.get("symbol") and e.get("bds_status") in ("YES", "NO")
+    }
+
+
 def _quarter(d: date) -> tuple[int, int]:
     """(year, quarter-index 0-3) — gates the BDS screen to once per calendar quarter."""
     return (d.year, (d.month - 1) // 3)
@@ -706,8 +726,21 @@ def run() -> None:
     for sym, why in sorted(list_hits.items()):
         print(f"  {sym}: on a published BDS list ({why}) — TARGETED, no AI call")
     blacklist.update(list_hits)
+
+    # Manual owner decisions win over the screen, the lists and the permanent blacklist.
+    bds_overrides = load_bds_overrides()
+    for sym, status in sorted(bds_overrides.items()):
+        if status == "YES" and sym in blacklist:
+            blacklist.discard(sym)
+            conn.execute("DELETE FROM bds_blacklist WHERE symbol = ?", (sym,))
+            print(f"  {sym}: removed from the BDS blacklist by manual override")
+        elif status == "NO":
+            blacklist.add(sym)
+    conn.commit()
     for sym in blacklist:
         bds_results[sym] = "NO"
+    for sym, status in bds_overrides.items():
+        bds_results[sym] = status
     print(f"  {len(blacklist)} symbol(s) permanently blacklisted (forced NO, never re-screened)")
 
     # Definition change: if the committed state predates the current BDS_DEFINITION_VERSION,
@@ -718,7 +751,8 @@ def run() -> None:
     stored_version = _bds_stored_definition_version()
     definition_changed = stored_version != BDS_DEFINITION_VERSION
     if definition_changed:
-        stale = [s for s in sp500_syms if s in bds_results and s not in blacklist]
+        stale = [s for s in sp500_syms
+                 if s in bds_results and s not in blacklist and s not in bds_overrides]
         for s in stale:
             del bds_results[s]
         print(f"  BDS definition changed (v{stored_version} → v{BDS_DEFINITION_VERSION}): "
@@ -743,7 +777,7 @@ def run() -> None:
         # passers plus any new S&P members; permanent failures are skipped entirely.
         sp_targets = {
             s: sp500.get(s, s) for s in sp500_syms
-            if s not in blacklist and _grade(s) != "F"
+            if s not in blacklist and s not in bds_overrides and _grade(s) != "F"
         }
         print(f"  Quarterly BDS refresh due (last refresh: {last_refresh}) — Phase A: "
               f"web-checking {len(sp_targets)} S&P name(s) via {BDS_MODEL} batch")
@@ -767,7 +801,8 @@ def run() -> None:
         if shortfall > 0:
             pool = sorted(
                 (s for s in replacement_pool_syms
-                 if s not in blacklist and market_caps.get(s, 0) > 0
+                 if s not in blacklist and s not in bds_overrides
+                 and market_caps.get(s, 0) > 0
                  and _grade_allows_active(_grade(s))),
                 key=lambda s: market_caps.get(s, 0), reverse=True,
             )
