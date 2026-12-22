@@ -210,9 +210,19 @@
     "date": "2026-07-22"
   },
   {
+    "symbol": "DIS",
+    "company": "Walt Disney Company (The)",
+    "date": "2026-12-22"
+  },
+  {
     "symbol": "DOX",
     "company": "DOX",
     "date": "2026-07-09"
+  },
+  {
+    "symbol": "DPZ",
+    "company": "Domino's",
+    "date": "2026-12-22"
   },
   {
     "symbol": "DRS",
@@ -318,6 +328,11 @@
     "symbol": "HON",
     "company": "Honeywell Technologies",
     "date": "2026-07-22"
+  },
+  {
+    "symbol": "HPE",
+    "company": "Hewlett Packard Enterprise",
+    "date": "2026-12-22"
   },
   {
     "symbol": "HPQ",
