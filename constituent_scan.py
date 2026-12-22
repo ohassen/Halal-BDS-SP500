@@ -277,8 +277,9 @@ def _parse_bds_verdict(message) -> str:
 def check_bds_web_batch(targets: dict[str, str]) -> tuple[dict[str, str], bool]:
     """Classify BDS status for each {symbol: company} with the engine set by BDS_ENGINE.
 
-    Returns ({symbol: "YES"|"NO"|"UNKNOWN"}, completed). completed=False means some
-    names were left unscreened, so the caller carries forward and retries next run.
+    Returns ({symbol: "YES"|"NO"|"UNKNOWN"}, completed). completed=False means the Opus
+    batch was cancelled or failed, so the caller carries forward and retries next run. The
+    Jev screen always completes; a name it couldn't screen keeps its previous verdict.
     """
     if not targets:
         return {}, True

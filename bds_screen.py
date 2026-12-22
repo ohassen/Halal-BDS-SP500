@@ -12,7 +12,11 @@ Per company:
      criterion from that evidence only. TARGETED if any answer >= JEV_FLAG_AT.
   3. Second look: a top Jev score in [SECOND_LOOK_LOW, JEV_FLAG_AT) goes to DEEP_MODEL with
      its own Exa search; a TARGETED verdict there flags the company.
-A company whose calls fail gets no verdict, so the caller retries it on a later run.
+A company whose calls fail is retried once at the end of the same run; if it still fails,
+it gets no new verdict and keeps its previous one (brand-new names are retried by the
+next daily run). The spend cap (BDS_MAX_USD) covers the whole scan run, across every
+call to screen_companies; names it leaves unscreened also keep their previous verdict,
+so a stuck price or a failing name can never make the scan re-spend day after day.
 
 Everything runs on one OPENROUTER_API_KEY (Exa and Jev are billed through OpenRouter).
 """
@@ -28,8 +32,10 @@ JEV_MODEL = os.environ.get("BDS_JEV_MODEL", "jev-latest")
 DEEP_MODEL = os.environ.get("BDS_DEEP_MODEL", "deepseek/deepseek-v4-pro-0813")
 JEV_FLAG_AT = float(os.environ.get("BDS_JEV_FLAG_AT", "0.3"))
 SECOND_LOOK_LOW = float(os.environ.get("BDS_SECOND_LOOK_LOW", "0.05"))
-# Hard stop on OpenRouter spend per scan run. A full quarter is ~355 names at ~$0.02 each.
+# Hard stop on OpenRouter spend per scan run (all phases together). A full quarter is
+# ~355 names at ~$0.02 each.
 MAX_USD = float(os.environ.get("BDS_MAX_USD", "15"))
+_run_spent = 0.0  # spend so far in this process, shared by every screen_companies call
 MAX_EVIDENCE_CHARS = 24000  # Jev's context is 64K tokens and noisy input hurts it
 
 JEV_QUESTIONS = {
@@ -98,10 +104,10 @@ class BudgetExceeded(Exception):
 
 
 class _Client:
-    def __init__(self, api_key: str, max_usd: float = MAX_USD):
+    def __init__(self, api_key: str, max_usd: float = MAX_USD, spent: float = 0.0):
         self.api_key = api_key
         self.max_usd = max_usd
-        self.spent = 0.0
+        self.spent = spent
 
     def post(self, path: str, body: dict, timeout: int = 180) -> dict:
         if self.spent >= self.max_usd:
@@ -184,42 +190,59 @@ def needs_second_look(top_score: float) -> bool:
     return SECOND_LOOK_LOW <= top_score < JEV_FLAG_AT
 
 
+def _screen_one(client: "_Client", sym: str, name: str) -> tuple[str, dict]:
+    evidence = gather_evidence(client, name, sym)
+    scores = jev_scores(client, name, sym, evidence)
+    top = max(scores.values())
+    deep = deep_verdict(client, name, sym) if needs_second_look(top) else ""
+    final = decide(top, deep)
+    row = {"symbol": sym, "company": name, **{k: round(v, 3) for k, v in scores.items()},
+           "jev_max": round(top, 3), "deep": deep, "final": final}
+    return final, row
+
+
 def screen_companies(targets: dict[str, str], api_key: str,
                      max_usd: float = MAX_USD) -> tuple[dict[str, str], list[dict], bool]:
     """Screen {symbol: company}. Returns (verdicts, audit_rows, completed).
 
-    verdicts maps symbol -> "NO" (targeted) or "YES" (not targeted). A symbol whose calls
-    failed, or that the budget stop left unscreened, is left out and completed is False,
-    so the caller carries forward and retries it next run.
+    verdicts maps symbol -> "NO" (targeted) or "YES" (not targeted). A symbol that still
+    fails after one retry, or that the spend cap left unscreened, is left out, so the
+    caller keeps its previous verdict. completed is always True: re-running the whole
+    screen the next day would re-spend on every name to retry a few.
     """
-    client = _Client(api_key, max_usd)
+    global _run_spent
+    client = _Client(api_key, max_usd, spent=_run_spent)
     verdicts: dict[str, str] = {}
     rows: list[dict] = []
-    completed = True
-    for sym, name in targets.items():
-        try:
-            evidence = gather_evidence(client, name, sym)
-            scores = jev_scores(client, name, sym, evidence)
-            top = max(scores.values())
-            deep = deep_verdict(client, name, sym) if needs_second_look(top) else ""
-            final = decide(top, deep)
-        except BudgetExceeded as e:
-            print(f"  WARNING: {e} (limit ${max_usd:.2f}); stopping the BDS screen. "
-                  f"{len(targets) - len(rows)} name(s) carry forward to the next run.")
-            completed = False
+    failed: list[str] = []
+    stopped = False
+    for attempt in (1, 2):
+        todo = list(targets) if attempt == 1 else failed
+        failed = []
+        for sym in todo:
+            name = targets[sym]
+            try:
+                final, row = _screen_one(client, sym, name)
+            except BudgetExceeded as e:
+                print(f"  WARNING: {e} (limit ${max_usd:.2f}); stopping the BDS screen. "
+                      "Unscreened names keep their previous verdict.")
+                stopped = True
+                break
+            except Exception as e:  # one bad name must not end the scan
+                print(f"  BDS screen failed for {sym} (attempt {attempt}: "
+                      f"{type(e).__name__}: {str(e)[:150]})")
+                failed.append(sym)
+                continue
+            verdicts[sym] = _TO_BDS[final]
+            rows.append(row)
+            print(f"  {sym:6s} jev_max={row['jev_max']:.2f} second_look={row['deep'] or '-'} -> {final}")
+        if stopped or not failed:
             break
-        except Exception as e:  # one bad name must not end the scan
-            print(f"  BDS screen failed for {sym} ({type(e).__name__}: {str(e)[:150]}); "
-                  "will retry next run")
-            rows.append({"symbol": sym, "company": name, "jev_max": "", "deep": "",
-                         "final": "ERROR", **{k: "" for k in JEV_QUESTIONS}})
-            completed = False
-            continue
-        verdicts[sym] = _TO_BDS[final]
-        rows.append({"symbol": sym, "company": name, **{k: round(v, 3) for k, v in scores.items()},
-                     "jev_max": round(top, 3), "deep": deep, "final": final})
-        print(f"  {sym:6s} jev_max={top:.2f} second_look={deep or '-'} -> {final}")
+    for sym in failed:
+        rows.append({"symbol": sym, "company": targets[sym], "jev_max": "", "deep": "",
+                     "final": "ERROR", **{k: "" for k in JEV_QUESTIONS}})
+    _run_spent = client.spent
     targeted = sum(v == "NO" for v in verdicts.values())
-    print(f"  BDS screen: {len(verdicts)} resolved, {targeted} targeted, "
-          f"OpenRouter spend ${client.spent:.2f}")
-    return verdicts, rows, completed
+    print(f"  BDS screen: {len(verdicts)} of {len(targets)} resolved, {targeted} targeted, "
+          f"{len(failed)} failed twice; OpenRouter spend this run ${client.spent:.2f}")
+    return verdicts, rows, True
