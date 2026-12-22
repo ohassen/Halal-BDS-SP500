@@ -34,3 +34,21 @@ for r in client.messages.batches.results(batch_id):
                     print(f"  - {getattr(item, 'title', '')} {getattr(item, 'url', '')}")
 print("=" * 80)
 print("Not in this batch:", sorted(want - found) or "none")
+
+# How many answers in the whole batch say the searches failed and the verdict rests on memory?
+phrases = ("couldn't confirm", "could not confirm", "tool limit", "rests on my own knowledge",
+           "from my own knowledge", "search call failed", "searches failed", "couldn't search",
+           "could not search", "without searching")
+total = memory = 0
+mem_syms = []
+for r in client.messages.batches.results(batch_id):
+    if r.result.type != "succeeded":
+        continue
+    total += 1
+    text = " ".join(b.text for b in r.result.message.content if b.type == "text").lower()
+    if any(p in text for p in phrases):
+        memory += 1
+        verdict = "TARGETED" if "verdict: targeted" in text else ("NOT_TARGETED" if "not_targeted" in text else "UNKNOWN")
+        mem_syms.append(f"{r.custom_id[4:]}={verdict}")
+print(f"Answers that say search failed or rely on memory: {memory} of {total}")
+print(", ".join(mem_syms))

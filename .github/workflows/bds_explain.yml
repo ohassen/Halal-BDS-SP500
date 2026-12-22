@@ -23,5 +23,5 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BATCH_ID: msgbatch_01RzWa5tf1GEhv4xJwoADtAW
-          SYMBOLS: SPGI,GLW,WDC,SNDK,PVH,BWXT,CGNX,PAYX,AMGN
+          SYMBOLS: SPGI
         run: python experiments/bds_explain.py
