@@ -35,6 +35,7 @@ from alpaca.trading.client import TradingClient
 from alpaca.trading.enums import OrderSide, TimeInForce
 from alpaca.trading.requests import MarketOrderRequest
 
+from bds_lists import match_source_lists
 from init_db import init_db
 from yfinance_grading import compute_ratios
 from zoya_client import get_zoya_report
@@ -695,6 +696,16 @@ def run() -> None:
     # the cache, force NO, and exclude these from every screen target set below.
     blacklist = load_bds_blacklist(conn)
     blacklist.update(s for s in all_syms if bds_results.get(s) == "NO")
+    # Free published lists (UN settlements database, BDS movement targets) as a first filter:
+    # a listed company is TARGETED with no AI call. An unlisted company is NOT cleared — it
+    # still goes to the web screen below.
+    list_hits = {
+        s: why for s, why in match_source_lists({s: sp500.get(s, s) for s in all_syms}).items()
+        if s not in blacklist
+    }
+    for sym, why in sorted(list_hits.items()):
+        print(f"  {sym}: on a published BDS list ({why}) — TARGETED, no AI call")
+    blacklist.update(list_hits)
     for sym in blacklist:
         bds_results[sym] = "NO"
     print(f"  {len(blacklist)} symbol(s) permanently blacklisted (forced NO, never re-screened)")
