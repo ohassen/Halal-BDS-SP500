@@ -13,7 +13,7 @@ Everything runs on free-tier infrastructure: scheduled GitHub Actions workflows 
 - **Universe:** the S&P 500, backfilled from the Russell 1000 whenever a company is excluded, so the index always holds exactly **500 names**.
 - **Weighting:** market-cap weighted across those 500 names (weights sum to 100%).
 - **Sharia screening:** every company is checked monthly using the [Zoya](https://zoya.finance) compliance API, plus an in-house financial-ratio letter grade (`A+` to `F`) for the companies Zoya passes.
-- **BDS screening:** every company is checked quarterly by a Claude AI model with live web search.
+- **BDS screening:** every company is checked quarterly with live web search, judged by Jev (a decision model) with a DeepSeek second look on borderline names.
 - **Trading:** a daily job invests available cash into the most underweight holdings; a quarterly job trims positions that have drifted above target. Anything that fails screening is force-sold.
 - **Transparent:** the composition, weights, grades, BDS blacklist, and a permanent event log are all public files in this repo.
 
@@ -57,7 +57,7 @@ The index rebuild, force-sells, BDS check, and CSV commit run **every day**, usi
 ### BDS screening
 
 - **Who is flagged:** a company is flagged if it is an explicit target of a BDS campaign, is materially complicit in the Israeli military/occupation/settlements, is a named major shareholder of an Israeli defense contractor or weapons manufacturer (not merely incidental passive index exposure), or operates an R&D/engineering/development center in Israel (a sales-only office does not count).
-- **How it is checked:** each company is classified by Claude Opus 5.5 **with web search** — one grounded request per symbol through the Anthropic Message Batches API — once per quarter (Mar/Jun/Sep/Dec, aligned with S&P reconstitution). `UNKNOWN` (nothing found) is treated as compliant, since the vast majority of companies are simply not named in any campaign. If the model declines or can't answer a request for a company, that company is recorded as `UNKNOWN`; if the whole batch fails or times out, the previous results are carried forward and the quarter is retried on a later run.
+- **How it is checked** (`bds_screen.py`, once per quarter in Mar/Jun/Sep/Dec, aligned with S&P reconstitution): names on the free published lists (UN OHCHR settlements database, BDS movement priority targets) are flagged with no AI call. For the rest, Gemini 3.5 Flash-Lite runs two Exa web searches per company (Israel R&D centers and acquisitions; BDS campaigns, settlements and military ties) and writes a sourced summary. Jev scores the four criteria from that summary; any score of 0.3 or higher flags the company. A top score from 0.05 up to 0.3 sends the company to DeepSeek V4 Pro with its own search, and a TARGETED verdict there flags it. The setup leans toward flagging by design. Per-name scores are appended to `reports/bds_screen.csv` for review. A company whose calls fail is retried once in the same run; if it still fails it keeps its previous verdict (a brand-new name is retried the next day). A spend cap for the whole scan run (`BDS_MAX_USD`, default $15) stops the screen early if hit, and any unscreened names keep their previous verdict, so the scan never re-spends on a full re-screen day after day. Set `BDS_ENGINE=opus` to fall back to the earlier Claude Opus batch screen.
 - **Scoped screening:** each quarter only re-checks roughly the 500 index names: the S&P 500 plus just enough Russell 1000 backfill candidates (highest market cap first) to fill vacated slots. This keeps the cost near ~500 grounded requests per quarter.
 - **Permanent blacklist:** once a company is confirmed targeted (`BDS = NO`), it is blacklisted **forever**. It is recorded in [`index/bds_blacklist.json`](index/bds_blacklist.json), never re-screened, and never re-admitted to the index even if a later check would clear it.
 
@@ -95,7 +95,8 @@ Create accounts and gather API keys for each service:
 |---|---|---|
 | [Alpaca](https://alpaca.markets) | Brokerage / order execution | Use a **dedicated account**. Start with a paper account (`ALPACA_PAPER=true`) before going live. Fractional/notional trading must be enabled. |
 | [Zoya](https://zoya.finance) | Sharia compliance verdicts | Rate limited to 10 requests/second; no published daily call cap. Check Zoya's current API terms and pricing. |
-| [Anthropic API](https://www.anthropic.com) | BDS classification (Claude Opus 5.5 + web search) | Grounded, batched, re-screened quarterly. Has a per-call cost; budget on the order of tens of dollars per quarter. |
+| [OpenRouter](https://openrouter.ai) | BDS classification (Gemini Flash-Lite + Exa search, Jev, DeepSeek) | Re-screened quarterly. About $0.02 per company, roughly $7 a quarter. |
+| [Anthropic API](https://www.anthropic.com) | Fallback BDS classifier (`BDS_ENGINE=opus`) | Only used if the engine is switched back. |
 
 Prefer a different Sharia data source? See [Using HalalScreener instead of Zoya](#using-halalscreener-instead-of-zoya).
 
@@ -116,14 +117,16 @@ In your fork, go to **Settings → Secrets and variables → Actions** and add:
 | `ALPACA_INDEX_API_KEY` | Alpaca API key (dedicated account) |
 | `ALPACA_INDEX_API_SECRET` | Alpaca API secret |
 | `ZOYA_API_KEY` | Zoya API key |
-| `ANTHROPIC_API_KEY` | Anthropic API key (BDS classification — the Claude model set by `BDS_MODEL`, plus web search) |
+| `OPENROUTER_API_KEY` | OpenRouter API key (BDS classification: search, Jev and DeepSeek are all billed through it) |
+| `ANTHROPIC_API_KEY` | Anthropic API key (only for the fallback `BDS_ENGINE=opus`) |
 
 **Variables** (Settings → Variables → Actions → *New repository variable*):
 
 | Variable | Default | Description |
 |---|---|---|
 | `ALPACA_PAPER` | `true` | Selects the Alpaca endpoint: `true` = paper, `false` = **live**. Flip to `false` only when you are ready to trade real money. Every run logs the resolved `Trading mode: PAPER/LIVE`. |
-| `BDS_MODEL` | `claude-opus-5-5` | Anthropic model ID for the BDS classifier. Any current Claude model ID works (for example, a cheaper tier to reduce cost). |
+| `BDS_ENGINE` | `jev` | BDS classifier: `jev` (search + Jev + DeepSeek second look) or `opus` (the earlier Claude batch screen). |
+| `BDS_MODEL` | `claude-opus-5-5` | Anthropic model ID, used only when `BDS_ENGINE=opus`. |
 
 > The workflows have `permissions: contents: write` so the constituent scan can commit updated artifacts back to the repo. No further token setup is required — the default `GITHUB_TOKEN` is used.
 
@@ -156,9 +159,9 @@ pip install -r requirements.txt
 export ALPACA_INDEX_API_KEY=...
 export ALPACA_INDEX_API_SECRET=...
 export ZOYA_API_KEY=...
-export ANTHROPIC_API_KEY=...
+export OPENROUTER_API_KEY=...
 export ALPACA_PAPER=true           # keep paper trading while testing (false = live endpoint)
-export BDS_MODEL=claude-opus-5-5   # optional: choose the BDS classifier model
+export BDS_ENGINE=jev              # optional: jev (default) or opus (needs ANTHROPIC_API_KEY)
 
 python init_db.py            # create index_fund.db (also auto-created by the scripts)
 python constituent_scan.py   # rebuild constituents / refresh compliance
@@ -200,7 +203,9 @@ Key constants near the top of the scripts:
 | `MAX_INDEX_SIZE` | `constituent_scan.py` | `500` | Target number of constituents |
 | `SHARIA_RATE_LIMIT_S` | `constituent_scan.py` | `0.3` | Seconds between Sharia API calls (polite pacing; Zoya allows up to 10 requests/second) |
 | `BDS_REFRESH_MONTHS` | `constituent_scan.py` | `{3,6,9,12}` | Calendar months the quarterly BDS web-search re-screen runs (Sharia re-screens monthly via a calendar sweep — no constant) |
-| `BDS_MODEL` | `constituent_scan.py` | `claude-opus-5-5` | Anthropic model for the BDS classifier (overridable via the `BDS_MODEL` env/repo variable) |
+| `BDS_ENGINE` | `constituent_scan.py` | `jev` | BDS classifier engine (`jev` or `opus`), overridable via the `BDS_ENGINE` env/repo variable |
+| `BDS_JEV_FLAG_AT` / `BDS_SECOND_LOOK_LOW` | `bds_screen.py` | `0.3` / `0.05` | Jev score that flags a company, and the low edge of the DeepSeek second-look band |
+| `BDS_MAX_USD` | `bds_screen.py` | `15` | Hard stop on OpenRouter spend per scan run |
 | `BDS_BACKFILL_BUFFER` | `constituent_scan.py` | `25` | Extra Russell 1000 backfill candidates screened beyond the exact shortfall, so names that come back targeted don't leave the index short |
 | `MIN_CASH` | `daily_invest.py` | `20.0` | Skip the daily buy if account cash is below this |
 | `MIN_NOTIONAL` | `daily_invest.py` | `1.0` | Minimum dollar amount per order |
