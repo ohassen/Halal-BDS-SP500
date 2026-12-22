@@ -90,6 +90,11 @@
     "date": "2026-07-22"
   },
   {
+    "symbol": "AVY",
+    "company": "Avery Dennison",
+    "date": "2026-12-22"
+  },
+  {
     "symbol": "AXON",
     "company": "Axon Enterprise",
     "date": "2026-07-08"
@@ -550,11 +555,6 @@
     "date": "2026-08-01"
   },
   {
-    "symbol": "PVH",
-    "company": "PVH",
-    "date": "2026-07-09"
-  },
-  {
     "symbol": "QCOM",
     "company": "Qualcomm",
     "date": "2026-07-22"
@@ -678,11 +678,6 @@
     "symbol": "WDAY",
     "company": "Workday, Inc.",
     "date": "2026-12-01"
-  },
-  {
-    "symbol": "WDC",
-    "company": "Western Digital",
-    "date": "2026-07-22"
   },
   {
     "symbol": "WFC",
