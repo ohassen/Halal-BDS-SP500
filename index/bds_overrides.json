@@ -12,5 +12,12 @@
     "bds_status": "YES",
     "date": "2026-12-22",
     "reason": "Owner review: Western Digital's Israel R&D center (Kfar Saba) went to SanDisk (SNDK) in the spin-off; no Western Digital R&D center in Israel found. SanDisk stays blacklisted. Was blacklisted 2026-07-22."
+  },
+  {
+    "symbol": "AVY",
+    "company": "Avery Dennison",
+    "bds_status": "NO",
+    "date": "2026-12-22",
+    "reason": "Owner review: Avery Dennison bought Hanita Coatings (2017); the Western Galilee site in Israel still runs an R&D group of about 20 scientists. The Dec 1 screen cleared it from memory after its searches failed."
   }
 ]
