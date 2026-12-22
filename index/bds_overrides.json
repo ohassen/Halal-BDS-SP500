@@ -19,5 +19,19 @@
     "bds_status": "NO",
     "date": "2026-12-22",
     "reason": "Owner review: Avery Dennison bought Hanita Coatings (2017); the Western Galilee site in Israel still runs an R&D group of about 20 scientists. The Dec 1 screen cleared it from memory after its searches failed."
+  },
+  {
+    "symbol": "BR",
+    "company": "Broadridge Financial Solutions",
+    "bds_status": "NO",
+    "date": "2026-12-22",
+    "reason": "Owner review: Broadridge opened a Tel Aviv development center (2018) and bought the Israeli company ActivePath. The Dec 1 screen cleared it from memory after its searches failed."
+  },
+  {
+    "symbol": "XYL",
+    "company": "Xylem",
+    "bds_status": "NO",
+    "date": "2026-12-22",
+    "reason": "Owner review: Xylem signed a 2013 technology cooperation agreement with WaTech, the development center of Mekorot, which is in the UN OHCHR settlements database. Borderline; blacklisted per owner's preference to err toward exclusion."
   }
 ]
