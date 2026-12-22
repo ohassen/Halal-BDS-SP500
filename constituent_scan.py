@@ -35,6 +35,7 @@ from alpaca.trading.client import TradingClient
 from alpaca.trading.enums import OrderSide, TimeInForce
 from alpaca.trading.requests import MarketOrderRequest
 
+import bds_screen
 from bds_lists import match_source_lists
 from init_db import init_db
 from yfinance_grading import compute_ratios
@@ -52,6 +53,7 @@ SNAPSHOT_DIR = "index/snapshots"          # one dated weights snapshot per month
 
 ZOYA_API_KEY = os.environ["ZOYA_API_KEY"]
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY")
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY")
 ALPACA_KEY = os.environ["ALPACA_INDEX_API_KEY"]
 ALPACA_SECRET = os.environ["ALPACA_INDEX_API_SECRET"]
 ALPACA_PAPER = os.environ.get("ALPACA_PAPER", "true").lower() == "true"
@@ -87,7 +89,13 @@ BDS_OVERRIDES_FILE = "index/bds_overrides.json"
 # The scan runs daily, so a committed marker file (BDS_STATE_FILE) records the last
 # refresh; the screen only re-runs in a quarter-end month it hasn't already covered.
 # Off-cycle runs only screen brand-new symbols and carry the rest forward.
+# BDS_ENGINE picks the classifier: "jev" (default; bds_screen.py — cheap search, Jev,
+# DeepSeek second look, via OPENROUTER_API_KEY) or "opus" (the earlier Claude batch
+# screen via ANTHROPIC_API_KEY, kept as a fallback). BDS_MODEL applies to "opus" only.
+BDS_ENGINE = os.environ.get("BDS_ENGINE", "jev").strip().lower()
 BDS_MODEL = os.environ.get("BDS_MODEL", "claude-opus-5-5")
+# Per-name scores from each Jev screen, appended for owner review (committed by CI).
+BDS_AUDIT_FILE = "reports/bds_screen.csv"
 BDS_REFRESH_MONTHS = {3, 6, 9, 12}
 BDS_BATCH_POLL_S = 30
 BDS_BATCH_MAX_WAIT = 3 * 60 * 60  # seconds to wait for the batch before carrying forward
@@ -267,6 +275,40 @@ def _parse_bds_verdict(message) -> str:
 
 
 def check_bds_web_batch(targets: dict[str, str]) -> tuple[dict[str, str], bool]:
+    """Classify BDS status for each {symbol: company} with the engine set by BDS_ENGINE.
+
+    Returns ({symbol: "YES"|"NO"|"UNKNOWN"}, completed). completed=False means some
+    names were left unscreened, so the caller carries forward and retries next run.
+    """
+    if not targets:
+        return {}, True
+    if BDS_ENGINE == "opus":
+        return check_bds_opus_batch(targets)
+    verdicts, rows, completed = bds_screen.screen_companies(targets, OPENROUTER_API_KEY)
+    _append_bds_audit(rows)
+    return verdicts, completed
+
+
+def _append_bds_audit(rows: list[dict]) -> None:
+    """Append per-name Jev screen scores to the committed audit CSV."""
+    if not rows:
+        return
+    fields = ["date", "symbol", "company", *bds_screen.JEV_QUESTIONS, "jev_max", "deep", "final"]
+    os.makedirs(os.path.dirname(BDS_AUDIT_FILE), exist_ok=True)
+    new_file = not os.path.exists(BDS_AUDIT_FILE)
+    with open(BDS_AUDIT_FILE, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        if new_file:
+            w.writeheader()
+        for r in rows:
+            w.writerow({"date": TODAY, **r})
+
+
+def _bds_engine_ready() -> bool:
+    return bool(ANTHROPIC_API_KEY if BDS_ENGINE == "opus" else OPENROUTER_API_KEY)
+
+
+def check_bds_opus_batch(targets: dict[str, str]) -> tuple[dict[str, str], bool]:
     """Classify BDS status for each {symbol: company} via Opus + web search.
 
     Submits one grounded request per symbol through the Message Batches API (50%
@@ -768,9 +810,10 @@ def run() -> None:
     )
     completed = True  # every batch we ran this quarter finished (gates the refresh marker)
 
-    if not ANTHROPIC_API_KEY:
-        print("  WARNING: ANTHROPIC_API_KEY not set — skipping web BDS check, "
-              "carrying forward cached status (blacklist still enforced).")
+    if not _bds_engine_ready():
+        key = "ANTHROPIC_API_KEY" if BDS_ENGINE == "opus" else "OPENROUTER_API_KEY"
+        print(f"  WARNING: {key} not set for BDS_ENGINE={BDS_ENGINE} — skipping web BDS "
+              "check, carrying forward cached status (blacklist still enforced).")
     elif due:
         # Phase A — re-screen the S&P 500 names that can be index members: not blacklisted
         # and not Sharia-F (an F is excluded regardless of BDS). This is last quarter's
@@ -780,7 +823,8 @@ def run() -> None:
             if s not in blacklist and s not in bds_overrides and _grade(s) != "F"
         }
         print(f"  Quarterly BDS refresh due (last refresh: {last_refresh}) — Phase A: "
-              f"web-checking {len(sp_targets)} S&P name(s) via {BDS_MODEL} batch")
+              f"web-checking {len(sp_targets)} S&P name(s) via "
+              f"{BDS_MODEL + ' batch' if BDS_ENGINE == 'opus' else 'the Jev screen'}")
         fresh, ok = check_bds_web_batch(sp_targets)
         bds_results.update(fresh)
         completed &= ok

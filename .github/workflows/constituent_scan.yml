@@ -56,6 +56,8 @@ jobs:
           ALPACA_INDEX_API_KEY: ${{ secrets.ALPACA_INDEX_API_KEY }}
           ALPACA_INDEX_API_SECRET: ${{ secrets.ALPACA_INDEX_API_SECRET }}
           ZOYA_API_KEY: ${{ secrets.ZOYA_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          BDS_ENGINE: ${{ vars.BDS_ENGINE || 'jev' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BDS_MODEL: ${{ vars.BDS_MODEL || 'claude-opus-5-5' }}
           ALPACA_PAPER: ${{ vars.ALPACA_PAPER || 'true' }}
@@ -73,6 +75,7 @@ jobs:
           [ -f reports/change_log.md ] && git add reports/change_log.md || true
           [ -f reports/event_log.csv ] && git add reports/event_log.csv || true
           [ -f reports/sharia_progress.md ] && git add reports/sharia_progress.md || true
+          [ -f reports/bds_screen.csv ] && git add reports/bds_screen.csv || true
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
