@@ -1,0 +1,27 @@
+name: BDS explain (one-off, read-only)
+
+# Runs only on pushes to bds-explain. Reads stored results of the Dec 1 BDS batch; makes no
+# new model calls, writes nothing to the repo, and never touches the scan, index or trading.
+on:
+  push:
+    branches: [bds-explain]
+
+permissions:
+  contents: read
+
+jobs:
+  explain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install anthropic
+      - name: Print stored answers
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BATCH_ID: msgbatch_01RzWa5tf1GEhv4xJwoADtAW
+          SYMBOLS: SPGI,GLW,WDC,SNDK,PVH,BWXT,CGNX,PAYX,AMGN
+        run: python experiments/bds_explain.py
