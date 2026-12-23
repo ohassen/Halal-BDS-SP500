@@ -2,7 +2,7 @@
 
 **All 503 symbols screened.** Monthly sweep complete — next sweep begins 2027-01-01.
 
-_Last updated: 2026-12-22 (+0 today)_
+_Last updated: 2026-12-23 (+2 today)_
 
 | Symbol | Grade | Checked |
 |--------|-------|--------|
@@ -572,7 +572,7 @@ _Last updated: 2026-12-22 (+0 today)_
 | LLYVK | ❓ UNKNOWN | 2026-08-12 |
 | LMT | ❌ F | 2026-12-01 |
 | LNC | ❌ F | 2026-08-12 |
-| LNG | ❌ F | 2026-08-12 |
+| LNG | ❌ F | 2026-12-23 |
 | LNT | ❌ F | 2026-12-01 |
 | LOAR | ✅ A | 2026-08-12 |
 | LOPE | ✅ A | 2026-08-12 |
@@ -806,7 +806,7 @@ _Last updated: 2026-12-22 (+0 today)_
 | RMD | ⚠️ B+ | 2026-12-01 |
 | RNG | ✅ A | 2026-08-12 |
 | RNR | ❌ F | 2026-08-12 |
-| ROIV | ❌ F | 2026-08-12 |
+| ROIV | ❌ F | 2026-12-23 |
 | ROK | ⚠️ B+ | 2026-12-01 |
 | ROKU | ⚠️ B | 2026-08-12 |
 | ROL | ⚠️ B+ | 2026-12-01 |
