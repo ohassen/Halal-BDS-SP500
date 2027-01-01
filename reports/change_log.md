@@ -2,12 +2,32 @@
 
 > **Disclaimer:** This index is published for informational purposes only and does not constitute financial advice. Past performance does not guarantee future results.
 
-_Last updated: 2026-12-31 | Active: 299 | Warned: 81_
+_Last updated: 2027-01-01 | Active: 294 | Warned: 84_
 
 ---
 
-## 2026-12-31 (Constituent Scan)
+## 2027-01-01 (Constituent Scan)
 
-_No changes this month._
+### Removed (2) — Force Sold
+| Symbol | Reason |
+|--------|--------|
+| CARR | sharia_F |
+| DLTR | sharia_F |
+
+### Warned (6) — Grade slipped
+| Symbol | Grade |
+|--------|-------|
+| CEG | D |
+| DECK | C+ |
+| DOV | C+ |
+| EQIX | D |
+| ITW | C+ |
+| VTR | D |
+
+### Warning Cleared (2)
+| Symbol | Grade |
+|--------|-------|
+| APD | D- |
+| NUE | B- |
 
 ---

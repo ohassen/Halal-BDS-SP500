@@ -1,132 +1,130 @@
 Symbol,Company,ShariaGrade,BDSStatus,TargetWeightPct,IndexStatus,Warning
-LLY,Lilly (Eli),A,YES,14.6019,ACTIVE,
-ANET,Arista Networks,B+,YES,3.571,ACTIVE,
-LIN,Linde plc,B-,YES,2.8334,ACTIVE,
-WELL,Welltower,B-,YES,2.3408,ACTIVE,
-UNP,Union Pacific Corporation,C,YES,2.1214,WARNED,sharia_below_B-
-COP,ConocoPhillips,C+,YES,2.0359,WARNED,sharia_below_B-
-TJX,TJX Companies,B,YES,1.8737,ACTIVE,
-WDC,Western Digital,A+,YES,1.6086,ACTIVE,
-VRTX,Vertex Pharmaceuticals,C-,YES,1.6063,WARNED,sharia_below_B-
-ETN,Eaton Corporation,C,UNKNOWN,1.5586,WARNED,sharia_below_B-
-MCK,McKesson,B+,YES,1.5582,ACTIVE,
-ADP,Automatic Data Processing,C+,YES,1.554,WARNED,sharia_below_B-
-NEM,Newmont,B+,YES,1.3682,ACTIVE,
-REGN,Regeneron Pharmaceuticals,D,YES,1.3127,WARNED,sharia_D
-EQIX,Equinix,D-,YES,1.2834,ACTIVE,
-PSX,Phillips 66,C-,YES,1.2562,WARNED,sharia_below_B-
-PWR,Quanta Services,B+,YES,1.2299,ACTIVE,
-WM,Waste Management,D,YES,1.1808,WARNED,sharia_D
-CEG,Constellation Energy,D-,YES,1.1629,ACTIVE,
-CSX,CSX Corporation,C-,YES,1.12,WARNED,sharia_below_B-
-CTAS,Cintas,A,YES,1.1066,ACTIVE,
-MNST,Monster Beverage,B+,YES,1.0614,ACTIVE,
-CVNA,Carvana,B+,YES,1.0581,ACTIVE,
-ECL,Ecolab,C,YES,1.038,WARNED,sharia_below_B-
-TT,Trane Technologies,A-,YES,1.0307,ACTIVE,
-FCX,Freeport-McMoRan,C+,YES,1.0057,WARNED,sharia_below_B-
-SHW,Sherwin-Williams,C,YES,0.992,WARNED,sharia_below_B-
-EOG,EOG Resources,B-,YES,0.9577,ACTIVE,
-ITW,Illinois Tool Works,B-,YES,0.9548,ACTIVE,
-RSG,Republic Services,C-,YES,0.9435,WARNED,sharia_below_B-
-CL,Colgate-Palmolive,B,YES,0.922,ACTIVE,
-NSC,Norfolk Southern,D,YES,0.9143,WARNED,sharia_D
-ORLY,O'Reilly Automotive,C+,YES,0.8757,WARNED,sharia_below_B-
-COR,Cencora,C,YES,0.854,WARNED,sharia_below_B-
-SLB,Schlumberger,C,YES,0.8527,WARNED,sharia_below_B-
-VRT,Vertiv,A-,YES,0.842,ACTIVE,
-URI,United Rentals,D,YES,0.8317,WARNED,sharia_D
-MPWR,Monolithic Power Systems,A,YES,0.8308,ACTIVE,
-GWW,W. W. Grainger,A-,YES,0.8076,ACTIVE,
-CAH,Cardinal Health,C+,YES,0.7999,WARNED,sharia_below_B-
-APD,Air Products,D,YES,0.7951,WARNED,sharia_D
-ROST,Ross Stores,B+,YES,0.7683,ACTIVE,
-NUE,Nucor,C+,YES,0.7623,WARNED,sharia_below_B-
-BE,Bloom Energy,B-,YES,0.7494,ACTIVE,
-CMI,Cummins,C+,YES,0.7487,WARNED,sharia_below_B-
-TEL,TE Connectivity,B,YES,0.7473,ACTIVE,
-FAST,Fastenal,A+,YES,0.7214,ACTIVE,
-IDXX,Idexx Laboratories,A+,YES,0.7007,ACTIVE,
-GRMN,Garmin,B-,YES,0.6812,ACTIVE,
-OXY,Occidental Petroleum,D,YES,0.6586,WARNED,sharia_D
-FANG,Diamondback Energy,D,YES,0.6386,WARNED,sharia_D
-DVN,Devon Energy,D,YES,0.6221,WARNED,sharia_D
-NKE,"Nike, Inc.",C-,YES,0.5946,WARNED,sharia_below_B-
-AZO,AutoZone,D,YES,0.5925,WARNED,sharia_D
-COHR,Coherent Corp.,B,UNKNOWN,0.5866,ACTIVE,
-VTR,Ventas,D-,YES,0.5848,ACTIVE,
-WAB,Wabtec,C+,YES,0.5842,WARNED,sharia_below_B-
-WAT,Waters Corporation,A-,YES,0.5774,ACTIVE,
-MSCI,MSCI,C,YES,0.5706,WARNED,sharia_below_B-
-P,Everpure,A+,YES,0.5655,ACTIVE,
-FERG,Ferguson Enterprises,UNKNOWN,YES,0.5634,ACTIVE,
-ROP,Roper Technologies,C-,YES,0.5536,WARNED,sharia_below_B-
-BIIB,Biogen,C-,YES,0.5509,WARNED,sharia_below_B-
-VYLR,Vylor,UNKNOWN,YES,0.5395,ACTIVE,
-EBAY,eBay Inc.,C+,YES,0.5185,WARNED,sharia_below_B-
-FIX,Comfort Systems USA,A-,YES,0.4984,ACTIVE,
-CBRE,CBRE Group,D,YES,0.4835,WARNED,sharia_D
-CARR,Carrier Global,D,YES,0.4794,WARNED,sharia_D
-VMC,Vulcan Materials Company,C+,YES,0.4442,WARNED,sharia_below_B-
-HSY,Hershey Company (The),C,YES,0.4376,WARNED,sharia_below_B-
-ODFL,Old Dominion,A+,YES,0.43,ACTIVE,
-SN,SharkNinja,A+,UNKNOWN,0.4182,ACTIVE,
-DHI,D. R. Horton,C,YES,0.4131,WARNED,sharia_below_B-
-RMD,ResMed,B+,YES,0.4112,ACTIVE,
-MTD,Mettler Toledo,A-,YES,0.4053,ACTIVE,
-STLD,Steel Dynamics,C+,YES,0.391,WARNED,sharia_below_B-
-VRSN,Verisign,B+,YES,0.3868,ACTIVE,
-LH,Labcorp,D,YES,0.3811,WARNED,sharia_D
-DXCM,Dexcom,B+,YES,0.376,ACTIVE,
-DGX,Quest Diagnostics,D,YES,0.3708,WARNED,sharia_D
-JBL,Jabil,C,UNKNOWN,0.3647,WARNED,sharia_below_B-
-CPRT,Copart,C-,YES,0.3645,WARNED,sharia_below_B-
-EME,Emcor,A+,YES,0.3642,ACTIVE,
-EQT,EQT Corporation,C,YES,0.3636,WARNED,sharia_below_B-
-CTSH,Cognizant,B+,YES,0.3391,ACTIVE,
-DLTR,Dollar Tree,UNKNOWN,YES,0.3389,ACTIVE,
-TWLO,Twilio,B,YES,0.3318,ACTIVE,
-EXPD,Expeditors International,A,YES,0.3243,ACTIVE,
-TPR,"Tapestry, Inc.",C,YES,0.3217,WARNED,sharia_below_B-
-DOV,Dover Corporation,B-,YES,0.3142,ACTIVE,
-CHD,Church & Dwight,B+,YES,0.3124,ACTIVE,
-ULTA,Ulta Beauty,B,YES,0.3028,ACTIVE,
-STE,Steris,B+,YES,0.2941,ACTIVE,
-INCY,Incyte,C,YES,0.2839,WARNED,sharia_below_B-
-HUBB,Hubbell Incorporated,D,YES,0.2791,WARNED,sharia_D
-Q,Qnity Electronics,C,YES,0.2731,WARNED,sharia_below_B-
-RL,Ralph Lauren Corporation,C+,YES,0.2685,WARNED,sharia_below_B-
-JBHT,J.B. Hunt,A-,YES,0.2576,ACTIVE,
-PHM,PulteGroup,B,YES,0.248,ACTIVE,
-PKG,Packaging Corporation of America,C-,YES,0.2472,WARNED,sharia_below_B-
-WSM,"Williams-Sonoma, Inc.",B+,YES,0.2458,ACTIVE,
-DD,DuPont,C,UNKNOWN,0.2458,WARNED,sharia_below_B-
-EXE,Expand Energy,D,YES,0.2355,WARNED,sharia_D
-TPL,Texas Pacific Land Corporation,B+,YES,0.2332,ACTIVE,
-FTV,Fortive,C,YES,0.2318,WARNED,sharia_below_B-
-ROL,"Rollins, Inc.",B+,YES,0.2266,ACTIVE,
-SWKS,Skyworks Solutions,C+,YES,0.2216,WARNED,sharia_below_B-
-NDSN,Nordson Corporation,B,YES,0.217,ACTIVE,
-CHRW,C.H. Robinson,C+,YES,0.2163,WARNED,sharia_below_B-
-RVTY,Revvity,C,YES,0.2141,WARNED,sharia_below_B-
-CRL,Charles River Laboratories,C,YES,0.211,WARNED,sharia_below_B-
-IEX,IDEX Corporation,B,YES,0.2045,ACTIVE,
-TYL,Tyler Technologies,B+,YES,0.2037,ACTIVE,
-J,Jacobs Solutions,D,UNKNOWN,0.2037,WARNED,sharia_D
-CF,CF Industries,D-,YES,0.2003,ACTIVE,
-FSLR,First Solar,B-,YES,0.195,ACTIVE,
-ALLE,Allegion,C+,YES,0.1873,WARNED,sharia_below_B-
-APA,APA Corporation,D,YES,0.1776,WARNED,sharia_D
-MAS,Masco,C-,YES,0.1769,WARNED,sharia_below_B-
-GNRC,Generac,B-,YES,0.1715,ACTIVE,
-BF-B,Brown–Forman,UNKNOWN,YES,0.1527,ACTIVE,
-NVR,"NVR, Inc.",B+,YES,0.1524,ACTIVE,
-LII,Lennox International,C,YES,0.1391,WARNED,sharia_below_B-
-COO,Cooper Companies (The),D,YES,0.1344,WARNED,sharia_D
-FDS,FactSet,C+,YES,0.1342,WARNED,sharia_below_B-
-JKHY,Jack Henry & Associates,A,YES,0.1328,ACTIVE,
-PNR,Pentair,C+,YES,0.1261,WARNED,sharia_below_B-
-DECK,Deckers Brands,B-,YES,0.1198,ACTIVE,
-ALB,Albemarle Corporation,C-,YES,0.1189,WARNED,sharia_below_B-
-PODD,Insulet Corporation,B,YES,0.1185,ACTIVE,
-AOS,A. O. Smith,B+,YES,0.0991,ACTIVE,
+LLY,Lilly (Eli),A,YES,14.7295,ACTIVE,
+ANET,Arista Networks,A-,YES,3.5906,ACTIVE,
+LIN,Linde plc,B-,YES,2.8559,ACTIVE,
+WELL,Welltower,B-,YES,2.35,ACTIVE,
+UNP,Union Pacific Corporation,C-,YES,2.1388,WARNED,sharia_below_B-
+COP,ConocoPhillips,C+,YES,2.0546,WARNED,sharia_below_B-
+TJX,TJX Companies,B,YES,1.8877,ACTIVE,
+VRTX,Vertex Pharmaceuticals,C-,YES,1.6196,WARNED,sharia_below_B-
+WDC,Western Digital,A+,YES,1.6145,ACTIVE,
+MCK,McKesson,B+,YES,1.5729,ACTIVE,
+ETN,Eaton Corporation,C,UNKNOWN,1.5713,WARNED,sharia_below_B-
+ADP,Automatic Data Processing,C+,YES,1.5635,WARNED,sharia_below_B-
+NEM,Newmont,B+,YES,1.3723,ACTIVE,
+REGN,Regeneron Pharmaceuticals,D,YES,1.3238,WARNED,sharia_D
+EQIX,Equinix,D,YES,1.2945,WARNED,sharia_D
+PSX,Phillips 66,C-,YES,1.2654,WARNED,sharia_below_B-
+PWR,Quanta Services,B+,YES,1.2382,ACTIVE,
+WM,Waste Management,D,YES,1.1905,WARNED,sharia_D
+CEG,Constellation Energy,D,YES,1.171,WARNED,sharia_D
+CSX,CSX Corporation,D,YES,1.1293,WARNED,sharia_D
+CTAS,Cintas,A,YES,1.1172,ACTIVE,
+MNST,Monster Beverage,B+,YES,1.0699,ACTIVE,
+CVNA,Carvana,B+,YES,1.0642,ACTIVE,
+ECL,Ecolab,C,YES,1.0472,WARNED,sharia_below_B-
+TT,Trane Technologies,A-,YES,1.0379,ACTIVE,
+FCX,Freeport-McMoRan,C+,YES,1.0069,WARNED,sharia_below_B-
+SHW,Sherwin-Williams,C,YES,1.0028,WARNED,sharia_below_B-
+ITW,Illinois Tool Works,C+,YES,0.9662,WARNED,sharia_below_B-
+EOG,EOG Resources,B-,YES,0.9642,ACTIVE,
+RSG,Republic Services,C-,YES,0.9494,WARNED,sharia_below_B-
+CL,Colgate-Palmolive,B,YES,0.9319,ACTIVE,
+NSC,Norfolk Southern,D,YES,0.922,WARNED,sharia_D
+ORLY,O'Reilly Automotive,C+,YES,0.8864,WARNED,sharia_below_B-
+COR,Cencora,C,YES,0.8633,WARNED,sharia_below_B-
+SLB,Schlumberger,C-,YES,0.8582,WARNED,sharia_below_B-
+VRT,Vertiv,A-,YES,0.8453,ACTIVE,
+URI,United Rentals,D,YES,0.8413,WARNED,sharia_D
+MPWR,Monolithic Power Systems,A,YES,0.8409,ACTIVE,
+GWW,W. W. Grainger,A-,YES,0.8137,ACTIVE,
+CAH,Cardinal Health,C+,YES,0.8094,WARNED,sharia_below_B-
+APD,Air Products,D-,YES,0.8024,ACTIVE,
+ROST,Ross Stores,B+,YES,0.7749,ACTIVE,
+NUE,Nucor,B-,YES,0.7681,ACTIVE,
+BE,Bloom Energy,B-,YES,0.7574,ACTIVE,
+CMI,Cummins,C+,YES,0.7568,WARNED,sharia_below_B-
+TEL,TE Connectivity,B,YES,0.7543,ACTIVE,
+FAST,Fastenal,A+,YES,0.7269,ACTIVE,
+IDXX,Idexx Laboratories,A+,YES,0.7088,ACTIVE,
+GRMN,Garmin,B-,YES,0.6857,ACTIVE,
+OXY,Occidental Petroleum,D,YES,0.6621,WARNED,sharia_D
+FANG,Diamondback Energy,D,YES,0.6408,WARNED,sharia_D
+DVN,Devon Energy,D,YES,0.6253,WARNED,sharia_D
+NKE,"Nike, Inc.",D,YES,0.6016,WARNED,sharia_D
+AZO,AutoZone,D,YES,0.5987,WARNED,sharia_D
+WAB,Wabtec,C+,YES,0.5901,WARNED,sharia_below_B-
+VTR,Ventas,D,YES,0.5892,WARNED,sharia_D
+COHR,Coherent Corp.,B,UNKNOWN,0.5878,ACTIVE,
+WAT,Waters Corporation,B-,YES,0.5847,ACTIVE,
+MSCI,MSCI,C+,YES,0.5776,WARNED,sharia_below_B-
+FERG,Ferguson Enterprises,UNKNOWN,YES,0.5676,ACTIVE,
+P,Everpure,A+,YES,0.5673,ACTIVE,
+ROP,Roper Technologies,D,YES,0.5584,WARNED,sharia_D
+BIIB,Biogen,C,YES,0.5577,WARNED,sharia_below_B-
+VYLR,Vylor,UNKNOWN,YES,0.5423,ACTIVE,
+EBAY,eBay Inc.,C,YES,0.5228,WARNED,sharia_below_B-
+FIX,Comfort Systems USA,A-,YES,0.5031,ACTIVE,
+CBRE,CBRE Group,D,YES,0.4874,WARNED,sharia_D
+VMC,Vulcan Materials Company,C+,YES,0.4475,WARNED,sharia_below_B-
+HSY,Hershey Company (The),C,YES,0.4418,WARNED,sharia_below_B-
+ODFL,Old Dominion,A+,YES,0.433,ACTIVE,
+SN,SharkNinja,A+,UNKNOWN,0.421,ACTIVE,
+RMD,ResMed,B+,YES,0.4163,ACTIVE,
+DHI,D. R. Horton,C-,YES,0.4159,WARNED,sharia_below_B-
+MTD,Mettler Toledo,B+,YES,0.4116,ACTIVE,
+STLD,Steel Dynamics,C+,YES,0.394,WARNED,sharia_below_B-
+VRSN,Verisign,B+,YES,0.3913,ACTIVE,
+LH,Labcorp,D,YES,0.3858,WARNED,sharia_D
+DXCM,Dexcom,B+,YES,0.3807,ACTIVE,
+DGX,Quest Diagnostics,C-,YES,0.3752,WARNED,sharia_below_B-
+CPRT,Copart,C,YES,0.3689,WARNED,sharia_below_B-
+JBL,Jabil,C+,UNKNOWN,0.3671,WARNED,sharia_below_B-
+EME,Emcor,A+,YES,0.3669,ACTIVE,
+EQT,EQT Corporation,C-,YES,0.3663,WARNED,sharia_below_B-
+CTSH,Cognizant,B+,YES,0.343,ACTIVE,
+TWLO,Twilio,B-,YES,0.3363,ACTIVE,
+EXPD,Expeditors International,A,YES,0.3275,ACTIVE,
+TPR,"Tapestry, Inc.",C,YES,0.3237,WARNED,sharia_below_B-
+DOV,Dover Corporation,C+,YES,0.3171,WARNED,sharia_below_B-
+CHD,Church & Dwight,B+,YES,0.3157,ACTIVE,
+ULTA,Ulta Beauty,B,YES,0.3054,ACTIVE,
+STE,Steris,B+,YES,0.2972,ACTIVE,
+INCY,Incyte,C,YES,0.2864,WARNED,sharia_below_B-
+HUBB,Hubbell Incorporated,D,YES,0.2822,WARNED,sharia_D
+Q,Qnity Electronics,C-,YES,0.2748,WARNED,sharia_below_B-
+RL,Ralph Lauren Corporation,C+,YES,0.2712,WARNED,sharia_below_B-
+JBHT,J.B. Hunt,A-,YES,0.2597,ACTIVE,
+PKG,Packaging Corporation of America,D,YES,0.2499,WARNED,sharia_D
+PHM,PulteGroup,B-,YES,0.2489,ACTIVE,
+DD,DuPont,C,UNKNOWN,0.2482,WARNED,sharia_below_B-
+WSM,"Williams-Sonoma, Inc.",B+,YES,0.2472,ACTIVE,
+EXE,Expand Energy,D,YES,0.238,WARNED,sharia_D
+TPL,Texas Pacific Land Corporation,B+,YES,0.2366,ACTIVE,
+FTV,Fortive,C-,YES,0.2348,WARNED,sharia_below_B-
+ROL,"Rollins, Inc.",B+,YES,0.2282,ACTIVE,
+SWKS,Skyworks Solutions,C+,YES,0.224,WARNED,sharia_below_B-
+NDSN,Nordson Corporation,B,YES,0.2192,ACTIVE,
+RVTY,Revvity,C,YES,0.2175,WARNED,sharia_below_B-
+CHRW,C.H. Robinson,C+,YES,0.2172,WARNED,sharia_below_B-
+CRL,Charles River Laboratories,C,YES,0.2142,WARNED,sharia_below_B-
+IEX,IDEX Corporation,B-,YES,0.2066,ACTIVE,
+J,Jacobs Solutions,D,UNKNOWN,0.2063,WARNED,sharia_D
+TYL,Tyler Technologies,B+,YES,0.206,ACTIVE,
+CF,CF Industries,D-,YES,0.2006,ACTIVE,
+FSLR,First Solar,B-,YES,0.197,ACTIVE,
+ALLE,Allegion,C+,YES,0.1894,WARNED,sharia_below_B-
+MAS,Masco,D,YES,0.1792,WARNED,sharia_D
+APA,APA Corporation,D,YES,0.1784,WARNED,sharia_D
+GNRC,Generac,B-,YES,0.1732,ACTIVE,
+BF-B,Brown–Forman,UNKNOWN,YES,0.1543,ACTIVE,
+NVR,"NVR, Inc.",B,YES,0.1538,ACTIVE,
+LII,Lennox International,C-,YES,0.1418,WARNED,sharia_below_B-
+FDS,FactSet,C+,YES,0.1363,WARNED,sharia_below_B-
+COO,Cooper Companies (The),D,YES,0.1356,WARNED,sharia_D
+JKHY,Jack Henry & Associates,A,YES,0.1344,ACTIVE,
+PNR,Pentair,C,YES,0.1273,WARNED,sharia_below_B-
+DECK,Deckers Brands,C+,YES,0.1207,WARNED,sharia_below_B-
+PODD,Insulet Corporation,B,YES,0.1203,ACTIVE,
+ALB,Albemarle Corporation,C-,YES,0.1193,WARNED,sharia_below_B-
+AOS,A. O. Smith,B+,YES,0.1003,ACTIVE,
